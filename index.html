@@ -622,7 +622,7 @@ $("#leadForm").addEventListener("submit", e => {
       fetch(CONFIG.leadsWebhook, {
         method: "POST",
         headers: { "Content-Type": "application/json", "x-leads-chave": CONFIG.leadsChave },
-        body: JSON.stringify({ loja: CONFIG.loja, nome, whatsapp: zap, motoInteresse: moto }),
+        body: JSON.stringify({ loja: CONFIG.loja, nome, whatsapp: zap, motoInteresse: moto, entrada: $("#temEntrada").checked ? ($("#valorEntrada").value || "Sim") : "Não", troca: $("#temTroca").checked ? "Sim" : "Não", obs: $("#obs").value.trim() }),
         keepalive: true,
       }).catch(() => {});
     } catch (e) {}
